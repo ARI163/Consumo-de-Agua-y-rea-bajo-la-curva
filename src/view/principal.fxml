@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.chart.AreaChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controller.MainController"
+      alignment="CENTER"
+      spacing="12"
+      style="-fx-padding: 15;">
+
+    <!-- 🔥 TÍTULO -->
+    <Label text="Sistema de Consumo de Agua"
+           style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <!-- 📥 INPUTS -->
+    <HBox spacing="10" alignment="CENTER">
+
+        <TextField fx:id="txtHora"
+                   promptText="Hora"
+                   prefWidth="120"/>
+
+        <TextField fx:id="txtConsumo"
+                   promptText="Consumo"
+                   prefWidth="120"/>
+
+    </HBox>
+
+    <!-- 🎛 BOTONES PRINCIPALES -->
+    <HBox spacing="10" alignment="CENTER">
+
+        <Button text="➕ Agregar" onAction="#agregarMedicion"/>
+        <Button text="🧮 Calcular Integral" onAction="#calcularIntegral"/>
+        <Button text="🧹 Limpiar" onAction="#limpiar"/>
+
+    </HBox>
+
+    <!-- 📊 RESULTADO -->
+    <Label fx:id="lblResultado"
+           text="Resultado"
+           style="-fx-font-size: 14px;"/>
+
+    <!-- 📈 GRÁFICO -->
+    <AreaChart fx:id="graficoConsumo" prefHeight="250">
+
+        <xAxis>
+            <NumberAxis label="Hora"/>
+        </xAxis>
+
+        <yAxis>
+            <NumberAxis label="Consumo"/>
+        </yAxis>
+
+    </AreaChart>
+
+    <!-- 📋 TABLA -->
+    <TableView fx:id="tablaMediciones" prefHeight="200">
+
+        <columns>
+            <TableColumn fx:id="colHora" text="Hora" prefWidth="120"/>
+            <TableColumn fx:id="colConsumo" text="Consumo" prefWidth="150"/>
+        </columns>
+
+    </TableView>
+
+</VBox>
